@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0] — 2026-12-10 — Optional HarmoniaCodec source integration
+## [Unreleased] — 2026-12-10 — Optional HarmoniaCodec source integration
 
 ### Added
 - Optional installer for the owner's HarmoniaCodec-Music repository, pinned to commit `2e1aad18f76310c8d2c6dcef4bd7c0d08c8fb221`.
