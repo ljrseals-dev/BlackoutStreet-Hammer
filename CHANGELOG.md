@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — 2026-12-10 — Optional HarmoniaCodec source integration
+
+### Added
+- Optional installer for the owner's HarmoniaCodec-Music repository, pinned to commit `2e1aad18f76310c8d2c6dcef4bd7c0d08c8fb221`.
+- Separate reference-path verification script and offline Unreal WAV asset-handoff documentation.
+- External codec checkout is ignored by Git; no source is copied into or re-licensed by this repository.
+
+### Boundaries
+- HarmoniaCodec remains an optional Python research tool; it is not linked into Hammer or Unreal runtime.
+- No model weights, Python packages, runtime plugin, streaming decoder, or network build dependency is installed automatically.
+- Upstream training, trained-weight, perceptual-quality, and causal-streaming limitations remain in force.
+
 ## [0.2.0] — 2026-12-10 — Unified package
 
 ### Added
@@ -24,7 +36,7 @@
 
 ### Known gaps
 - UE5 code is not compiled or run in this package.
-- Phase 1 abilities, damage effect, hit feedback, and everything in Phases 3–9 on the UE5 side (see docs/PHASES.md).
+- Phase 1 abilities, damage effect, hit feedback, and everything in Phases 3–9 on the UE5 side (see `docs/PHASES.md`).
 
 ## [0.1.0] — 2026-12-10 — Skeletons
 - Hammer vertical-slice specs and tests; UE5 Phase 0/1 skeleton (see the original archives).
