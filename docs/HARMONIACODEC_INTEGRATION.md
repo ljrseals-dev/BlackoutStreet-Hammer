@@ -20,7 +20,7 @@ checks it out at the immutable source commit:
 From the BlackoutStreet-Hammer repository root:
 
 ```bash
-tools/install_harmoniacodec.sh
+bash tools/install_harmoniacodec.sh
 ```
 
 The installer explicitly clones the pinned source revision. It does not
@@ -38,7 +38,7 @@ dependencies and are not required by the reference-codec verification path.
 With the dedicated environment active:
 
 ```bash
-tools/verify_harmoniacodec.sh
+bash tools/verify_harmoniacodec.sh
 ```
 
 The script checks the pinned Git commit, imports NumPy/SciPy, runs the upstream
