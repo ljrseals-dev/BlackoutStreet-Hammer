@@ -15,6 +15,7 @@ All third-party code and assets keep their original licenses. Nothing is vendore
 | NVIDIA Streamline | NVIDIA developer program | DLSS / Reflex | NVIDIA proprietary | Planned; toggle + fallback required |
 | meshoptimizer | github.com/zeux/meshoptimizer | Import-time asset pipeline | MIT | Planned |
 | ArcGIS | Esri | Alternative to Cesium | Esri terms | Deferred (use one, not both) |
+| HarmoniaCodec-Music | github.com/ljrseals-dev/HarmoniaCodec-Music | Optional offline audio-asset research handoff | MIT (upstream declaration) | Source checkout pinned by `docs/HARMONIACODEC_INTEGRATION.md`; not linked into UE5/Hammer; no trained weights included |
 
 Hammer itself has **no** third-party dependencies (Catch2 was listed in an earlier draft but never used; see P-006).
 
