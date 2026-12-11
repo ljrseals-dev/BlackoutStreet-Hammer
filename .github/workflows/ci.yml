@@ -1,0 +1,57 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  hammer:
+    name: Hammer (${{ matrix.cxx }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [ g++, clang++ ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S Hammer -B Hammer/build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DHAMMER_WARNINGS_AS_ERRORS=ON
+      - name: Build
+        run: cmake --build Hammer/build
+      - name: Test (includes contracts_in_sync)
+        run: ctest --test-dir Hammer/build --output-on-failure
+
+  parity-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: UE5 sources match Hammer contracts
+        run: python tools/check_parity.py
+      - name: Package structure, versions, links
+        run: python tools/check_package.py
+
+  # Not run by default: needs a self-hosted runner with Unreal Engine 5.5 installed.
+  # Enable by setting the repository variable UE5_RUNNER=true. Not yet exercised.
+  ue5-build-and-test:
+    if: ${{ vars.UE5_RUNNER == 'true' }}
+    runs-on: [ self-hosted, ue5 ]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Build editor target
+        shell: bash
+        run: |
+          "$UE5_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+            -project="$PWD/UE5/BlackoutStreet/BlackoutStreet.uproject" \
+            -noP4 -build -platform=Linux -clientconfig=Development -nocompile=false -skipcook -skipstage
+      - name: Automation tests (contracts)
+        shell: bash
+        run: |
+          "$UE5_ROOT/Engine/Binaries/Linux/UnrealEditor-Cmd" "$PWD/UE5/BlackoutStreet/BlackoutStreet.uproject" \
+            -ExecCmds="Automation RunTests BlackoutStreet.Contracts; Quit" -unattended -nop4 -nullrhi -log
