@@ -7,7 +7,7 @@ EXPECTED="2e1aad18f76310c8d2c6dcef4bd7c0d08c8fb221"
 
 if [[ ! -d "${CODEC}/.git" ]]; then
   echo "ERROR: HarmoniaCodec source is not installed." >&2
-  echo "Run: tools/install_harmoniacodec.sh" >&2
+  echo "Run: bash tools/install_harmoniacodec.sh" >&2
   exit 2
 fi
 
@@ -23,7 +23,7 @@ if ! command -v "${PYTHON}" >/dev/null 2>&1; then
   exit 4
 fi
 
-"${PYTHON}" -c 'import numpy, scipy' || {
+"${PYTHON}" -c 'import sys, numpy, scipy; assert sys.version_info >= (3, 9), "Python 3.9+ required"' || {
   echo "ERROR: NumPy and SciPy are required in the selected Python environment." >&2
   echo "Install the dependencies declared by External/HarmoniaCodec-Music/pyproject.toml." >&2
   exit 5
