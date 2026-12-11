@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Optional external research checkout; installed explicitly, never vendored.
+External/HarmoniaCodec-Music/
